@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - TechVision Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #232526, #414345);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      font-weight: 800;
+      color: #00e6e6;
+    }
+
+    #datetime {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #ccc;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+      text-align: center;
+      transition: 0.3s ease-in-out;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #333;
+    }
+
+    .card i {
+      font-size: 3rem;
+      color: #00e6e6;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #aaa;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 16px;
+      background-color: #00e6e6;
+      color: #111;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .card a:hover {
+      background-color: #00cccc;
+    }
+
+    .next-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #00e6e6;
+      color: #111;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .next-btn:hover {
+      background-color: #00cccc;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+      .next-btn {
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 TechVision Analytics</h1>
+  <div id="datetime"></div>
+</header>
+
+<main class="dashboard">
+  <div class="card">
+    <i class="fas fa-camera"></i>
+    <h3>Smart Camera</h3>
+    <p>Capture images and calculate area. Predict the age of an image with one click.</p>
+    <a href="/camera">Go to Camera</a>
+  </div>
+
+  <div class="card">
+    <i class="fas fa-gamepad"></i>
+    <h3>Flappy Bird</h3>
+    <p>Enjoy the classic flappy bird game. Beat your high score and challenge friends!</p>
+    <a href="/game">Play Game</a>
+  </div>
+
+  <div class="card">
+    <i class="fas fa-images"></i>
+    <h3>Image Gallery</h3>
+    <p>Browse your captured images and explore your visual data.</p>
+    <a href="/gallery">Open Gallery</a>
+  </div>
+</main>
+
+<button class="next-btn" onclick="window.location.href='/camera'">Next ➡️</button>
+
+<script>
+  // Live Date and Time
+  function updateDateTime() {
+    const now = new Date();
+    const dateStr = now.toDateString();
+    const timeStr = now.toLocaleTimeString();
+    document.getElementById("datetime").innerText = `${dateStr} — ${timeStr}`;
+  }
+
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+</script>
+
+</body>
+</html>

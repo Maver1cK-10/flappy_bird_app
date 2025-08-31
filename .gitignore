@@ -1,0 +1,39 @@
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv*/ 
+env*/ 
+.venv*/ 
+*.env
+
+# Game build artifacts
+*.exe
+*.dll
+*.bin
+*.apk
+build/
+dist/
+*.zip
+
+# Static assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Node & web artifacts (if used)
+node_modules/
+dist/
+*.map

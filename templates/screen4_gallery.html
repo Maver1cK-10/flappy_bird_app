@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fdfbfb, #ebedee);
+      margin: 0;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .image-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .image-card:hover {
+      transform: scale(1.03);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+    }
+
+    .image-name {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #555;
+      word-wrap: break-word;
+    }
+
+    .empty-message {
+      color: #c0392b;
+      font-size: 1.2rem;
+      margin-top: 50px;
+    }
+
+    .home-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #008CBA;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .home-btn:hover {
+      background-color: #005f73;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📸 Captured Image Gallery</h1>
+
+<div class="gallery">
+  {% if images %}
+    {% for img in images %}
+      <div class="image-card">
+        <img src="{{ url_for('static', filename=img) }}" alt="Captured Image">
+        <div class="image-name">{{ img }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-message">❌ No images found in the gallery.</p>
+  {% endif %}
+</div>
+
+<button class="home-btn" onclick="window.location.href='/'">🏠 Home</button>
+
+</body>
+</html>
